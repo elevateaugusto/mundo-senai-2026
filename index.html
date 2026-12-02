@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Guia Rápido de Hardware – Mundo SENAI 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --b: #0B3C8C;
+      --bd: #082B66;
+      --o: #F58220;
+      --g: #5B6573;
+      --gl: #EEF1F5;
+      --u: min(1vw, 1.78vh);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      height: 100%;
+      overflow: hidden;
+      background: #fff;
+      color: var(--bd);
+      font-family: 'Libre Baskerville', Georgia, serif;
+      line-height: 1.5;
+    }
+    .s {
+      position: absolute;
+      inset: 0 0 calc(var(--u) * 5.6) 0;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 7vw;
+      overflow: auto;
+    }
+    .s.on { display: flex; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 4vw;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    h1 {
+      font-size: calc(var(--u) * 4.5);
+      line-height: 1.15;
+      margin: .2em 0 .35em;
+      color: var(--b);
+    }
+    .step {
+      display: inline-block;
+      margin: 0;
+      padding: .25em .95em;
+      background: var(--o);
+      color: var(--bd);
+      font-weight: 700;
+      font-size: calc(var(--u) * 1.45);
+      border-radius: 99px;
+    }
+    .lead {
+      font-size: calc(var(--u) * 2.1);
+      font-style: italic;
+      margin: 0 0 .8em;
+      color: var(--g);
+    }
+    ul { list-style: none; padding: 0; margin: 0; }
+    .grid li {
+      font-size: calc(var(--u) * 1.75);
+      margin: .55em 0;
+      padding-left: 1.3em;
+      position: relative;
+    }
+    .grid li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .55em;
+      width: .55em;
+      height: .55em;
+      background: var(--o);
+      transform: rotate(45deg);
+    }
+    .quiz {
+      background: var(--gl);
+      border: 4px solid var(--b);
+      border-radius: 18px;
+      padding: calc(var(--u) * 2);
+    }
+    .quiz h3 { margin: 0 0 .3em; font-size: calc(var(--u) * 1.5); color: var(--o); }
+    .quiz p { margin: 0 0 .6em; font-size: calc(var(--u) * 1.75); font-weight: 700; }
+    .opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      font: inherit;
+      font-size: calc(var(--u) * 1.5);
+      padding: .6em .9em;
+      margin: .5em 0;
+      border: 3px solid var(--b);
+      background: #fff;
+      color: var(--bd);
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    .opt:hover { background: #dfe8f7; }
+    .opt.ok { background: var(--o); border-color: var(--o); font-weight: 700; }
+    .opt.ok::before { content: "✓ "; }
+    .opt.no { background: var(--gl); color: var(--g); border-color: #b9c0ca; }
+    .quiz .fb {
+      min-height: 2.4em;
+      margin: .4em 0 0;
+      font-size: calc(var(--u) * 1.45);
+      font-weight: 400;
+      color: var(--bd);
+    }
+    .big { font-size: calc(var(--u) * 7.2); margin: .15em 0; }
+    .big span { color: var(--o); font-style: italic; }
+    .bar {
+      height: .7vh;
+      width: 34vw;
+      background: linear-gradient(90deg, var(--o), var(--b));
+      border-radius: 9px;
+      margin: 0 0 1.5vh;
+    }
+    .tag { font-size: calc(var(--u) * 2.2); font-style: italic; color: var(--g); margin: .4em 0 0; }
+    footer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: calc(var(--u) * 5.6);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2vw;
+      padding: 0 2vw;
+      background: #fff;
+      z-index: 5;
+      border-top: 4px solid var(--b);
+    }
+    footer .th { flex: 1; font-size: calc(var(--u) * 1.5); color: var(--bd); }
+    footer .th span { color: var(--g); margin-left: 1.5em; }
+    .nav {
+      font: inherit;
+      font-size: calc(var(--u) * 1.5);
+      font-weight: 700;
+      padding: .5em 1.1em;
+      min-height: 44px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--b);
+      color: #fff;
+      cursor: pointer;
+    }
+    .nav:hover { background: var(--o); color: var(--bd); }
+    .nav:disabled { opacity: .35; cursor: default; }
+    @media (max-aspect-ratio: 1/1) {
+      .grid { grid-template-columns: 1fr; }
+      :root { --u: min(2.2vw, 1.78vh); }
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <footer>
+    <button class="nav" id="p">‹ Anterior</button>
+    <div class="th"><b id="ft"></b><span id="ct"></span></div>
+    <button class="nav" id="n">Próximo ›</button>
+  </footer>
+
+  <script>
+    const SLIDES = [
+      {
+        type: "cover",
+        title: "Guia Rápido de <span>Hardware</span>",
+        subtitle: "Demonstração prática e montagem de PC – Mundo SENAI 2026"
+      },
+      {
+        step: "01 · Processamento",
+        title: "Placa-Mãe e Processador",
+        lead: "A base de conexão e o cérebro que executa as instruções do sistema.",
+        bullets: [
+          "Placa-mãe interliga CPU, memória RAM, armazenamento e periféricos.",
+          "Processador (CPU) realiza cálculos e coordena as tarefas do computador."
+        ],
+        quiz: {
+          q: "Qual componente coordena os cálculos e instruções do computador?",
+          opts: ["Processador (CPU)", "Gabinete"],
+          ans: 0,
+          ok: "Isso mesmo! A CPU executa os cálculos e processa as instruções.",
+          no: "Quase! O gabinete protege as peças; quem processa é a CPU."
+        }
+      },
+      {
+        step: "02 · Memória e Energia",
+        title: "RAM, Armazenamento e Fonte",
+        lead: "Velocidade temporária, guarda de arquivos e energia estável para tudo funcionar.",
+        bullets: [
+          "Memória RAM guarda dados em uso rápido enquanto o PC está ligado.",
+          "SSD / HD mantém arquivos e sistemas salvos mesmo desligado.",
+          "Fonte de alimentação converte e distribui energia com segurança."
+        ],
+        quiz: {
+          q: "Onde ficam os dados abertos rapidamente enquanto o computador está ligado?",
+          opts: ["Memória RAM", "Fonte de alimentação"],
+          ans: 0,
+          ok: "Certinho! A memória RAM oferece acesso rápido aos dados ativos.",
+          no: "Não é essa. A fonte fornece energia; a RAM guarda dados em uso rápido."
+        }
+      }
+    ];
+
+    const app = document.getElementById("app");
+    const ft = document.getElementById("ft");
+    const ct = document.getElementById("ct");
+    const prevBtn = document.getElementById("p");
+    const nextBtn = document.getElementById("n");
+    let idx = 0;
+
+    SLIDES.forEach((s, i) => {
+      const div = document.createElement("section");
+      div.className = "s" + (i === 0 ? " on" : "");
+      if (s.type === "cover") {
+        div.innerHTML = `
+          <h1 class="big">${s.title}</h1>
+          <div class="bar"></div>
+          <p class="tag">${s.subtitle}</p>
+        `;
+      } else {
+        const lis = s.bullets.map(b => `<li>${b}</li>`).join("");
+        const opts = s.quiz.opts.map((o, oi) =>
+          `<button class="opt" data-si="${i}" data-oi="${oi}">${o}</button>`
+        ).join("");
+        div.innerHTML = `
+          <div class="grid">
+            <div>
+              <span class="step">${s.step}</span>
+              <h1>${s.title}</h1>
+              <p class="lead">${s.lead}</p>
+              <ul>${lis}</ul>
+            </div>
+            <div class="quiz">
+              <h3>Rápido no estande</h3>
+              <p>${s.quiz.q}</p>
+              ${opts}
+              <div class="fb" id="fb-${i}"></div>
+            </div>
+          </div>
+        `;
+      }
+      app.appendChild(div);
+    });
+
+    document.addEventListener("click", e => {
+      const btn = e.target.closest(".opt");
+      if (!btn) return;
+      const si = Number(btn.dataset.si);
+      const oi = Number(btn.dataset.oi);
+      const q = SLIDES[si].quiz;
+      const fb = document.getElementById("fb-" + si);
+      const siblings = btn.parentElement.querySelectorAll(".opt");
+      siblings.forEach((b, k) => {
+        b.classList.remove("ok", "no");
+        if (k === q.ans) b.classList.add("ok");
+        else if (k === oi) b.classList.add("no");
+      });
+      fb.textContent = oi === q.ans ? q.ok : q.no;
+    });
+
+    function render() {
+      document.querySelectorAll(".s").forEach((el, i) => {
+        el.classList.toggle("on", i === idx);
+      });
+      const atual = SLIDES[idx];
+      ft.textContent = atual.title ? atual.title.replace(/<[^>]+>/g, "") : "";
+      ct.textContent = `Slide ${idx + 1} de ${SLIDES.length}`;
+      prevBtn.disabled = idx === 0;
+      nextBtn.disabled = idx === SLIDES.length - 1;
+    }
+
+    prevBtn.addEventListener("click", () => { if (idx > 0) { idx--; render(); } });
+    nextBtn.addEventListener("click", () => { if (idx < SLIDES.length - 1) { idx++; render(); } });
+    render();
+  </script>
+</body>
+</html>
