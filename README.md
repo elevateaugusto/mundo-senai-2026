@@ -12,7 +12,7 @@
 * Unir teoria e prática mostrando os componentes de perto e montando o equipamento na frente de quem estava assistindo.
 
 ## Mídias e Materiais
-(foto-mundo-senai.jpeg)
+![Demonstração prática de hardware e montagem de PC no Mundo SENAI 2026](foto-mundo-senai.jpeg)
 
 
 Apresentação sobre hardware, montagem do computador ao vivo e registro em vídeo feitos para o Mundo SENAI 2026.
